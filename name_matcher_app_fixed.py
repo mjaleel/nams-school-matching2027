@@ -86,7 +86,7 @@ def school_similarity(a, b):
     """
     if not a or not b:
         return 0
-    return max(fuzz.ratio(a, b), fuzz.token_sort_ratio(a, b))
+    return max(fuzz.ratio(a, b), fuzz.token_set_ratio(a, b))
 
 
 # ============ دوال المطابقة ============
@@ -172,7 +172,8 @@ def match_names(names_df, database_df, name_column_file, name_column_db, selecte
 
 
 # عتبة المدرسة كثابت مركزي - سهل التعديل لاحقاً
-SCHOOL_THRESHOLD = 80  # رُفعت من 70% إلى 80% (تصحيح 2)
+SCHOOL_THRESHOLD = 70
+
 
 
 def match_names_dual(names_df, database_df, name_column_file, name_column_db,
